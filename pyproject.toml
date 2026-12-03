@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "entrolut"
+version = "0.1.0"
+description = "Sub-1-bit entropy-coded LLM weight format and fused CUDA GEMV inference engine"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5.0",
+    "numpy>=1.26.0",
+    "safetensors>=0.4.5",
+]
+
+[project.scripts]
+entrolut = "entrolut.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["entrolut*", "modal_infra*"]
