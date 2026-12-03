@@ -4,6 +4,8 @@ EntroLUT is a sub-1-bit post-training compression format (`.elut`) and fused CUD
 
 Pre-converted `Qwen/Qwen3.8-27B` checkpoint (`0.8355 BPW`, `2.37 GiB`): https://huggingface.co/Vikzziok/Qwen3.8-27B-EntroLUT
 
+![EntroLUT Benchmarks on Qwen3.8-27B](docs/benchmarks.png)
+
 Tested end-to-end on `Qwen/Qwen3.8-27B` (64 layers, 24.33B linear parameters, 51 GiB in BF16):
 - Weight size: `2.366 GiB` at `0.8355` effective bits per weight (19.15x smaller than BF16, counting every metadata buffer, scale, offset, lookup table, and INT8 SVD factor).
 - Serving memory: `5.96-6.12 GiB` active VRAM including compressed `lm_head`, MTP weights, KV cache, and 48 Gated DeltaNet recurrent states. The original BF16 model does not fit on a 48 GB L40S or 24 GB RTX 4090.
