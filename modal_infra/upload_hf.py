@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
+
+_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
 import modal
 
-from modal_infra.modal_app import VOL_PATH, app, cpu_image, vol
+from modal_infra.modal_app import VOL_PATH, VOLUME, cpu_image
+
+app = modal.App("entrolut-hf-upload")
 
 MODEL_CARD_TEMPLATE = """---
 license: apache-2.0
@@ -48,7 +55,7 @@ entrolut info ./Qwen3.8-27B-EntroLUT
 
 @app.function(
     image=cpu_image,
-    volumes={VOL_PATH: vol},
+    volumes={VOL_PATH: VOLUME},
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=1800,
     cpu=4.0,
