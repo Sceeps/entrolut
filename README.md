@@ -2,7 +2,7 @@
 
 EntroLUT is a sub-1-bit post-training compression format (`.elut`) and fused CUDA GEMV inference engine for large language models.
 
-Pre-converted `Qwen/Qwen3.8-27B` checkpoint (`0.8355 BPW`, `2.37 GiB`): https://huggingface.co/Vikzziok/Qwen3.8-27B-EntroLUT
+Pre-converted `Qwen/Qwen3.8-27B` checkpoint (`0.8355 BPW`, `2.37 GiB`): https://huggingface.co/vikzzY2K/Qwen3.8-27B-EntroLUT
 
 ![EntroLUT Benchmarks on Qwen3.8-27B](docs/benchmarks.png)
 
